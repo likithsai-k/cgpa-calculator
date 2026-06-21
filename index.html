@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart CGPA Calculator</title>
+
+<style>
+:root{
+    --bg:#f4f7fc;
+    --card:#ffffff;
+    --text:#222;
+    --primary:#2563eb;
+}
+
+.dark{
+    --bg:#121212;
+    --card:#1e1e1e;
+    --text:#ffffff;
+}
+
+body{
+    margin:0;
+    font-family:Segoe UI,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+.container{
+    max-width:700px;
+    margin:30px auto;
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+}
+
+.semester{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+input{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    width:100%;
+}
+
+button{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin:5px;
+    font-weight:bold;
+}
+
+.primary{
+    background:#2563eb;
+    color:white;
+}
+
+.success{
+    background:#16a34a;
+    color:white;
+}
+
+.danger{
+    background:#dc2626;
+    color:white;
+}
+
+.toggle{
+    float:right;
+}
+
+.result{
+    margin-top:20px;
+    font-size:20px;
+    text-align:center;
+    font-weight:bold;
+}
+
+@media(max-width:600px){
+    .semester{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<button class="toggle primary" onclick="toggleTheme()">
+🌙 Dark Mode
+</button>
+
+<h1>Smart CGPA Calculator</h1>
+
+<div id="semesters">
+
+<div class="semester">
+<input type="number" placeholder="SGPA Sem 1" id="sgpa1" step="0.01">
+<input type="number" placeholder="Credits" id="credit1">
+</div>
+
+<div class="semester">
+<input type="number" placeholder="SGPA Sem 2" id="sgpa2" step="0.01">
+<input type="number" placeholder="Credits" id="credit2">
+</div>
+
+<div class="semester">
+<input type="number" placeholder="SGPA Sem 3" id="sgpa3" step="0.01">
+<input type="number" placeholder="Credits" id="credit3">
+</div>
+
+<div class="semester">
+<input type="number" placeholder="SGPA Sem 4" id="sgpa4" step="0.01">
+<input type="number" placeholder="Credits" id="credit4">
+</div>
+
+<div class="semester">
+<input type="number" placeholder="SGPA Sem 5" id="sgpa5" step="0.01">
+<input type="number" placeholder="Credits" id="credit5">
+</div>
+
+<div class="semester">
+<input type="number" placeholder="SGPA Sem 6" id="sgpa6" step="0.01">
+<input type="number" placeholder="Credits" id="credit6">
+</div>
+
+<div class="semester">
+<input type="number" placeholder="SGPA Sem 7" id="sgpa7" step="0.01">
+<input type="number" placeholder="Credits" id="credit7">
+</div>
+
+<div class="semester">
+<input type="number" placeholder="SGPA Sem 8" id="sgpa8" step="0.01">
+<input type="number" placeholder="Credits" id="credit8">
+</div>
+
+</div>
+
+<center>
+<button class="primary" onclick="calculateCGPA()">
+Calculate
+</button>
+
+<button class="success" onclick="saveData()">
+Save
+</button>
+
+<button class="danger" onclick="clearData()">
+Clear
+</button>
+</center>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+window.onload = function(){
+    for(let i=1;i<=8;i++){
+        document.getElementById("sgpa"+i).value =
+        localStorage.getItem("sgpa"+i) || "";
+
+        document.getElementById("credit"+i).value =
+        localStorage.getItem("credit"+i) || "";
+    }
+}
+
+function calculateCGPA(){
+
+    let totalPoints=0;
+    let totalCredits=0;
+
+    for(let i=1;i<=8;i++){
+
+        let sgpa=parseFloat(
+            document.getElementById("sgpa"+i).value
+        );
+
+        let credit=parseFloat(
+            document.getElementById("credit"+i).value
+        );
+
+        if(!isNaN(sgpa) && !isNaN(credit)){
+            totalPoints += sgpa*credit;
+            totalCredits += credit;
+        }
+    }
+
+    if(totalCredits===0){
+        document.getElementById("result").innerHTML =
+        "Enter valid data";
+        return;
+    }
+
+    let cgpa=totalPoints/totalCredits;
+
+    let percentage=(cgpa-0.75)*10;
+
+    document.getElementById("result").innerHTML =
+    `
+    CGPA: ${cgpa.toFixed(2)} <br>
+    Percentage: ${percentage.toFixed(2)}%
+    `;
+}
+
+function saveData(){
+
+    for(let i=1;i<=8;i++){
+        localStorage.setItem(
+        "sgpa"+i,
+        document.getElementById("sgpa"+i).value
+        );
+
+        localStorage.setItem(
+        "credit"+i,
+        document.getElementById("credit"+i).value
+        );
+    }
+
+    alert("Data Saved Successfully!");
+}
+
+function clearData(){
+
+    localStorage.clear();
+
+    for(let i=1;i<=8;i++){
+        document.getElementById("sgpa"+i).value="";
+        document.getElementById("credit"+i).value="";
+    }
+
+    document.getElementById("result").innerHTML="";
+}
+
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
